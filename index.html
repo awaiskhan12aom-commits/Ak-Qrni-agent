@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AK Qrni Agent — Free AI Website & App Builder</title>
+<meta name="description" content="AK Qrni Agent is a free AI website & app builder for developers and students. Write code yourself, see a live preview, and get AI help everywhere.">
+<meta name="keywords" content="AK Qrni Agent, AI website builder, free app builder, live preview, coding, students, developers">
+<meta name="author" content="AK Qrni Agent">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AK Qrni Agent — Free AI Website & App Builder">
+<meta property="og:description" content="Write code yourself, see live preview, and get AI help everywhere — free for developers and students.">
+<meta property="og:site_name" content="AK Qrni Agent">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AK Qrni Agent — Free AI Website & App Builder">
+<meta name="twitter:description" content="Free AI website & app builder: code editor, live preview, AI agent, Student Mode.">
+<meta name="theme-color" content="#191918">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"AK Qrni Agent","applicationCategory":"DeveloperApplication","operatingSystem":"Web, Android","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free AI website & app builder for developers and students: write code yourself, live preview, AI help everywhere."}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <button id="menuBtn" class="icon-btn" aria-label="Menu">☰</button>
+  <div class="brand"><span class="brand-mark">◆</span> AK Qrni <span class="brand-accent">Agent</span></div>
+  <div id="topProfile" class="top-profile"></div>
+</header>
+
+<div id="drawerOverlay" class="drawer-overlay hidden"></div>
+<nav id="drawer" class="drawer">
+  <div class="drawer-profile" id="drawerProfile"></div>
+  <button class="drawer-item" data-nav="agent">🤖 Agent</button>
+  <button class="drawer-item" data-nav="builder">🛠️ Builder</button>
+  <button class="drawer-item" data-nav="connectors">🔌 Connectors</button>
+  <button class="drawer-item" data-nav="history">🕘 History</button>
+  <button class="drawer-item" data-nav="settings">⚙️ Settings</button>
+  <div class="drawer-foot">AK Qrni Agent — free hai.<br>Data sirf is device par save hota hai.</div>
+</nav>
+
+<main id="appMain">
+
+  <!-- ============ WELCOME / AUTH ============ -->
+  <section id="view-welcome" class="view">
+    <div class="hero">
+      <div class="hero-badge">FREE — Developers &amp; Students ke liye</div>
+      <h1>Website aur App banao,<br><span class="accent">AI ki madad se.</span></h1>
+      <p class="hero-sub">Khud code likho, live preview dekho, aur jahan chaho AI se madad lo — sab kuch ek hi jagah, bilkul free.</p>
+      <ul class="hero-list">
+        <li>✓ Agent pehle PLAN dikhata hai, phir code likhta hai</li>
+        <li>✓ Coding ke saath saath live preview</li>
+        <li>✓ Student Mode — seekho, samjho, khud practice karo</li>
+      </ul>
+    </div>
+
+    <div class="card auth-card">
+      <div class="tabs">
+        <button class="tab active" data-authtab="signup">Sign Up</button>
+        <button class="tab" data-authtab="signin">Sign In</button>
+        <button class="tab" data-authtab="admin">👑 Admin</button>
+      </div>
+
+      <form id="form-signup" class="auth-form">
+        <label>Naam<input id="su-name" type="text" placeholder="Apna naam" required></label>
+        <label>Email<input id="su-email" type="email" placeholder="you@example.com" required></label>
+        <label>Password<input id="su-pass" type="password" placeholder="Password banao" required></label>
+        <button class="btn primary" type="submit">Account banao</button>
+      </form>
+
+      <form id="form-signin" class="auth-form hidden">
+        <label>Email<input id="si-email" type="email" placeholder="you@example.com" required></label>
+        <label>Password<input id="si-pass" type="password" placeholder="Apna password" required></label>
+        <button class="btn primary" type="submit">Sign In</button>
+      </form>
+
+      <form id="form-admin" class="auth-form hidden">
+        <p class="hint" id="adminHint">Pehli dafa jo Gmail + password yahan set hoga, wohi is app ka <b>Admin</b> ban jayega. Admin hi Settings mein API keys laga sakta hai.</p>
+        <label>Admin Gmail<input id="ad-email" type="email" placeholder="admin@gmail.com" required></label>
+        <label>Password<input id="ad-pass" type="password" placeholder="Admin password" required></label>
+        <button class="btn primary" type="submit" id="adminSubmit">Admin bano / Login</button>
+      </form>
+
+      <p class="auth-msg" id="authMsg"></p>
+      <p class="fineprint">⚠️ Imandari ki baat: ye accounts sirf <b>is device</b> par save hote hain (local storage). Doosre phone par ye login nahi chalega — public launch par asal accounts ayenge.</p>
+    </div>
+
+    <div class="card faq-card">
+      <h3>Aksar pooche gaye sawal</h3>
+      <p><b>Kya ye bilkul free hai?</b><br>Haan. Sirf apni free Gemini ya Groq API key chahiye — woh bhi free milti hai.</p>
+      <p><b>API key kahan se milegi?</b><br>Google AI Studio (Gemini) ya Groq Console se free key banti hai. Key Admin Settings mein lagti hai.</p>
+      <p><b>Mera code kahan save hota hai?</b><br>Tumhare projects is device ke browser mein save hote hain, aur Builder se poori file download bhi ho sakti hai.</p>
+    </div>
+  </section>
+
+  <!-- ============ AGENT ============ -->
+  <section id="view-agent" class="view hidden">
+    <div id="studentPanel" class="card student-panel hidden">
+      <div class="student-head">🎓 <b>Student Mode</b> <button class="mini-btn" id="studentClose">✕ Band</button></div>
+      <div class="row">
+        <input id="studentTopic" type="text" placeholder="Topic likho — jaise: HTML forms, CSS flexbox">
+        <button class="btn primary small" id="studentGo">Seekho</button>
+      </div>
+      <div id="studentOut" class="student-out"></div>
+      <label class="fld-label">✍️ Practice — yahan khud code badlo, neeche live preview chalega (ye practice projects ko kabhi nahi badalti)</label>
+      <textarea id="practiceEditor" class="code-editor small-editor" spellcheck="false"></textarea>
+      <iframe id="practicePreview" class="preview-frame" title="Practice preview"></iframe>
+    </div>
+
+    <div id="chatLog" class="chat-log"></div>
+
+    <div class="composer-wrap">
+      <div id="plusMenu" class="plus-menu hidden">
+        <button id="pmSnippet">✂️ Sirf code do (Snippet mode)</button>
+        <button id="pmStudent">🎓 Student Mode</button>
+      </div>
+      <div id="modeChip" class="mode-chip hidden"></div>
+      <div class="composer">
+        <button id="plusBtn" class="icon-btn composer-plus" aria-label="More options">+</button>
+        <select id="modelPicker" class="model-picker" title="Model chuno">
+          <option value="auto">Auto</option>
+          <option value="gemini">Gemini</option>
+          <option value="groq">Groq</option>
+        </select>
+        <textarea id="composerInput" rows="1" placeholder="Kya banana hai? Likho… (jaise: meri chai ki dukaan ki static website)"></textarea>
+        <button id="sendBtn" class="send-btn" aria-label="Send">➤</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BUILDER ============ -->
+  <section id="view-builder" class="view hidden">
+    <div class="builder-top">
+      <select id="projectSelect" class="project-select"></select>
+      <button class="btn small" id="newProjectBtn">+ Naya Project</button>
+      <button class="btn small ghost" id="deleteProjectBtn">🗑</button>
+    </div>
+    <div class="file-tabs" id="fileTabs"></div>
+    <div class="builder-actions">
+      <button class="btn coral small" id="addFileBtn">+ Nayi File</button>
+      <button class="btn small" id="saveProjectBtn">💾 Save karo</button>
+      <button class="btn small" id="downloadBtn">⬇ Download</button>
+      <span id="saveState" class="save-state"></span>
+    </div>
+    <div id="addFilePanel" class="card add-file-panel hidden">
+      <label class="fld-label">Nayi file ka naam likho</label>
+      <div class="row">
+        <input id="newFileName" type="text" placeholder="admin">
+        <button class="btn primary small" id="createFileBtn">File banao</button>
+        <button class="btn small ghost" id="cancelFileBtn">Cancel</button>
+      </div>
+      <div class="chips">
+        <button class="chip" data-filename="admin.html">admin.html</button>
+        <button class="chip" data-filename="about.html">about.html</button>
+        <button class="chip" data-filename="contact.html">contact.html</button>
+      </div>
+      <p class="hint" id="addFileMsg">Sirf "admin" likho ge to khud <b>admin.html</b> ban jayegi. .html, .css ya .js wali file ban sakti hai.</p>
+    </div>
+    <textarea id="codeEditor" class="code-editor" spellcheck="false" placeholder="Yahan code likho… preview neeche khud update hoga"></textarea>
+    <div class="preview-label">👁️ Live Preview (editor ke neeche)</div>
+    <iframe id="builderPreview" class="preview-frame tall" title="Builder preview"></iframe>
+  </section>
+
+  <!-- ============ CONNECTORS ============ -->
+  <section id="view-connectors" class="view hidden">
+    <h2 class="view-title">🔌 Connectors</h2>
+    <p class="hint">Ye mashhoor development services hain. Jo chaho, apne account se connect kar sakte ho — zyada tar sahulatein AK Qrni mein pehle se mojood hain, taake tumhein sochna na pare kya darkar hai.</p>
+    <div class="conn-grid">
+      <div class="card conn-card"><h3>🐙 GitHub</h3><p>Apna code mehfooz rakho, duniya ko dikhao, aur wahan se apni website live karo. Malikana saboot bhi yehi hai.</p><a class="btn small" href="https://github.com" target="_blank" rel="noopener">github.com kholo</a></div>
+      <div class="card conn-card"><h3>🟢 Supabase</h3><p>Apni website ke liye asal database aur user login — jaise shop ke orders ya members ki list save karna.</p><a class="btn small" href="https://supabase.com" target="_blank" rel="noopener">supabase.com kholo</a></div>
+      <div class="card conn-card"><h3>▲ Vercel</h3><p>Ek click mein website ko duniya ke liye live karo — ek hi link, har update usi link par.</p><a class="btn small" href="https://vercel.com" target="_blank" rel="noopener">vercel.com kholo</a></div>
+      <div class="card conn-card"><h3>🟦 Netlify</h3><p>Vercel jaisi hi free hosting — static website ko live karne ka asan tareeqa.</p><a class="btn small" href="https://www.netlify.com" target="_blank" rel="noopener">netlify.com kholo</a></div>
+    </div>
+    <div class="card">
+      <h3>Pehle se mojood sahulatein</h3>
+      <ul class="builtin-list">
+        <li>✓ AI Agent — plan ke saath code likhta hai</li>
+        <li>✓ Live Preview — coding ke saath saath</li>
+        <li>✓ Builder — khud code likho, tez editor</li>
+        <li>✓ Student Mode — seekhna aur practice</li>
+        <li>✓ Snippet Mode — sirf ek cheez ka code, Copy ke saath</li>
+        <li>✓ Projects save + poori file Download</li>
+        <li>✓ History — har run ka record</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ HISTORY ============ -->
+  <section id="view-history" class="view hidden">
+    <h2 class="view-title">🕘 Run History</h2>
+    <div id="historyList"></div>
+  </section>
+
+  <!-- ============ SETTINGS ============ -->
+  <section id="view-settings" class="view hidden">
+    <h2 class="view-title">⚙️ Settings</h2>
+    <div id="settingsLocked" class="card hidden">
+      <p>🔒 API keys sirf <b>Admin</b> laga sakta hai. Pehle ☰ menu se bahir niklo, Welcome page par 👑 Admin tab se login karo — phir yahan keys nazar ayengi.</p>
+    </div>
+    <div id="settingsBody" class="card hidden">
+      <h3>Model API Keys (sirf free models)</h3>
+      <p class="hint">Apni <b>free</b> key yahan lagao. Key seedha tumhare browser se model ko jati hai — kisi server par save nahi hoti, sirf is device par rehti hai. Key kabhi chat ya GitHub par mat likhna.</p>
+      <label>Gemini API Key <span class="hint">(Google AI Studio se free)</span>
+        <input id="keyGemini" type="password" placeholder="AIza…"></label>
+      <label>Groq API Key <span class="hint">(Groq Console se free)</span>
+        <input id="keyGroq" type="password" placeholder="gsk_…"></label>
+      <button class="btn primary" id="saveKeysBtn">Keys save karo</button>
+      <p class="auth-msg" id="keysMsg"></p>
+      <hr class="sep">
+      <h3>Apna Profile</h3>
+      <p class="hint" id="profileInfo"></p>
+      <button class="btn ghost" id="logoutBtn">Log out</button>
+    </div>
+  </section>
+</main>
+
+<!-- ============ LIVE PREVIEW OVERLAY ============ -->
+<div id="previewOverlay" class="preview-overlay hidden">
+  <div class="preview-bar">
+    <span>👁️ Live Preview</span>
+    <span id="previewStatus" class="preview-status"></span>
+    <button class="btn small" id="previewClose">✕ Band karo</button>
+  </div>
+  <iframe id="overlayPreview" class="overlay-frame" title="Live preview"></iframe>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
