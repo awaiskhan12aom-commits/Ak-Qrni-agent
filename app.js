@@ -169,20 +169,30 @@ function chosenProvider() {
 async function callAI(provider, prompt, signal) {
   const k = store.keys();
   if (provider === 'gemini') {
-    const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=' + encodeURIComponent(k.gemini), {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, signal,
-      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: 0.4, maxOutputTokens: 8192 } })
-    });
-    if (!r.ok) throw new Error('Gemini ne jawab nahi diya (' + r.status + '). Key check karo.');
-    const j = await r.json();
-    return (j.candidates && j.candidates[0] && j.candidates[0].content.parts.map(p => p.text || '').join('')) || '';
+    const models = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'];
+    let lastErr = '';
+    for (const model of models) {
+      const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent?key=' + encodeURIComponent(k.gemini), {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, signal,
+        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: 0.4, maxOutputTokens: 8192 } })
+      });
+      if (r.ok) {
+        const j = await r.json();
+        return (j.candidates && j.candidates[0] && j.candidates[0].content.parts.map(p => p.text || '').join('')) || '';
+      }
+      let detail = '';
+      try { const ej = await r.json(); detail = (ej.error && ej.error.message) || ''; } catch (e) {}
+      lastErr = 'Gemini ne jawab nahi diya (' + r.status + ')' + (detail ? ': ' + detail : '') + '.';
+      if (r.status !== 404) break;
+    }
+    throw new Error(lastErr + ' Key check karo — key bilkul nayi aur sahi ho, aur Gemini wale khane mein lagi ho.');
   }
   const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
     method: 'POST', signal,
     headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + k.groq },
     body: JSON.stringify({ model: 'llama-3.3-70b-versatile', temperature: 0.4, max_tokens: 8000, messages: [{ role: 'user', content: prompt }] })
   });
-  if (!r.ok) throw new Error('Groq ne jawab nahi diya (' + r.status + '). Key check karo.');
+  if (!r.ok) { let detail = ''; try { const ej = await r.json(); detail = (ej.error && (ej.error.message || ej.error.code)) || ''; } catch (e) {} throw new Error('Groq ne jawab nahi diya (' + r.status + ')' + (detail ? ': ' + detail : '') + '. Key check karo.'); }
   const j = await r.json();
   return (j.choices && j.choices[0] && j.choices[0].message.content) || '';
 }
